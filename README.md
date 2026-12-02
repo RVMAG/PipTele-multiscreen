@@ -6,6 +6,8 @@ trois autres chaînes en incrustation (PIP) et l'enregistrement d'une chaîne en
 Logiciel libre et gratuit, sous licence GNU GPL 3. Développé par **Hervé Magnien**
 (contact : herve.magnien@gmail.com).
 
+![PipTv-for-Free : la télévision et trois incrustations en disposition Aéro, autour de l'image](captures/aero.png)
+
 ## Télécharger
 
 Dernière version : **[PipTv-for-Free v1.0](https://github.com/RVMAG/PipTv-for-Free/releases/latest)**,
@@ -40,6 +42,20 @@ puis sur « Exécuter quand même ».
   - de la chaîne d'une incrustation, par la pastille ● de son bandeau.
 - **Plein écran** épuré par double-clic.
 - **Notes de version et aide** complètes dans le programme (bouton ?), avec un texte agrandissable.
+
+## Captures d'écran
+
+Disposition **Incrustée** : les trois incrustations dans les coins de l'image.
+
+![Disposition Incrustée](captures/incrustee.png)
+
+**Liste des chaînes** ouverte à côté de la télévision.
+
+![Liste des chaînes](captures/liste-des-chaines.png)
+
+**Notes de version et aide** (bouton ?), à droite de la télévision.
+
+![Notes de version](captures/notes-de-version.png)
 
 ## Si Windows bloque l'enregistrement
 
