@@ -1,0 +1,20 @@
+PipTv-for-Free - VLC : licence et code source
+=============================================
+
+PipTv-for-Free utilise VLC media player 3.0.21 de VideoLAN (https://www.videolan.org), livré sans
+modification dans le dossier « vlc », et python-vlc 3.0.21203 (fichier lib\vlc.py), le lien entre
+Python et VLC, lui aussi de VideoLAN.
+
+Licences
+--------
+- libVLC (vlc\libvlc.dll, vlc\libvlccore.dll) et python-vlc : GNU Lesser General Public License,
+  version 2.1 ou ultérieure. Texte complet : vlc\COPYING.LIB.txt
+- Une partie des modules du dossier vlc\plugins : GNU General Public License, version 2 ou
+  ultérieure. Texte complet : vlc\COPYING.txt
+- Auteurs de VLC : vlc\AUTHORS.txt
+
+Code source
+-----------
+- VLC 3.0.21 : https://download.videolan.org/pub/videolan/vlc/3.0.21/vlc-3.0.21.tar.xz
+- Dépôt de VLC : https://code.videolan.org/videolan/vlc
+- python-vlc : https://github.com/oaubert/python-vlc

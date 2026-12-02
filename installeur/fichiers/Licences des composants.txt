@@ -1,0 +1,30 @@
+PipTv-for-Free v1.0
+Copyright (C) 2026 Hervé Magnien <herve.magnien@gmail.com>
+Code source : https://github.com/RVMAG/PipTv-for-Free
+
+PipTv-for-Free est un logiciel libre, sous licence GNU GPL version 3 ou (à votre choix) toute version
+ultérieure. Texte complet : LICENSE.txt, dans ce dossier.
+
+Il est livré avec les composants suivants, chacun sous sa propre licence :
+
+1. VLC 3.0.21 (VideoLAN), dossier « vlc »
+   Licence : GNU LGPL 2.1 ou ultérieure (libvlc), GNU GPL 2 ou ultérieure (certains modules).
+   Textes : vlc\COPYING.LIB.txt et vlc\COPYING.txt.
+   Code source et détails : « VLC - licence et code source.txt », dans ce dossier.
+
+2. python-vlc 3.0.21203, fichier lib\vlc.py
+   Licence : GNU LGPL 2.1 ou ultérieure (texte : vlc\COPYING.LIB.txt).
+   Code source : https://github.com/oaubert/python-vlc
+
+3. Qt for Python (PySide6 et Shiboken6) 6.12.0, et les bibliothèques Qt 6 qu'il contient, dossier « lib »
+   Licence : GNU LGPL version 3 (texte : LGPL-3.0.txt, dans ce dossier ; la LGPL 3 complète la GPL 3,
+   dont le texte est LICENSE.txt).
+   Ces bibliothèques sont utilisées telles quelles, sans modification ; vous pouvez les remplacer par une
+   autre version compatible dans le dossier « lib ».
+   Code source : https://download.qt.io/official_releases/QtForPython/
+                 https://code.qt.io/cgit/pyside/pyside-setup.git/
+                 https://download.qt.io/official_releases/qt/
+
+4. Python 3.15 (Python Software Foundation), dossier « python »
+   Licence : PSF License (texte : python\LICENSE.txt).
+   Code source : https://www.python.org/downloads/source/

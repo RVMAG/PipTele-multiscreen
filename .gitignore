@@ -1,0 +1,17 @@
+# fichiers créés par le programme en marchant
+reglages.json
+chaines.json
+erreurs.txt
+__pycache__/
+*.pyc
+
+# composants à ajouter soi-même (gros fichiers de tiers, voir installeur/LISEZ-MOI.md)
+vlc/
+lib/
+installeur/fichiers/python/
+installeur/fichiers/lib/
+installeur/fichiers/vlc/
+installeur/fichiers/RV.TV.pyw
+
+# installeurs compilés (publiés dans les Releases)
+*.exe
