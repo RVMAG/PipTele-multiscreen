@@ -3,8 +3,7 @@
 La télévision de la Freebox sur votre PC Windows, dans une fenêtre compacte sans barre de titre, avec jusqu'à
 trois autres chaînes en incrustation (PIP) et l'enregistrement d'une chaîne en un clic.
 
-Logiciel libre et gratuit, sous licence GNU GPL 3. Développé par **Hervé Magnien**
-(contact : herve.magnien@gmail.com).
+Logiciel libre et gratuit, sous licence GNU GPL 3.
 
 ![PipTv-for-Free en disposition Aéro : la télévision, ses trois incrustations à droite, la liste des chaînes et le menu PIP ouverts](captures/aero.png)
 
