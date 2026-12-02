@@ -11,9 +11,9 @@
 # <https://www.gnu.org/licenses/>.
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""PipTv-for-Free (nommée ainsi le 02/12/2026, sa demande ; auparavant RV.TV) : la télé de la Freebox dans une fenêtre sans barre, épinglable. Affichage en Qt (PySide6).
+"""PipTv-for-Free (nommée ainsi le 02/12/2026 ; auparavant RV.TV) : la télé de la Freebox dans une fenêtre sans barre, épinglable. Affichage en Qt (PySide6).
 
-Version Qt du 19/11/2026, style « Studio télé » (son choix parmi trois maquettes) : noir profond, grands
+Version Qt du 19/11/2026, style « Studio télé » (choisi parmi trois maquettes) : noir profond, grands
 caractères ; la chaîne choisie ressort en relief avec un halo bleu, les boutons actifs s'allument, les petites
 images sont cerclées de vert ; plus de case de recherche dans la liste (le texte tapé s'écrit en haut). Elle a
 d'abord été écrite en verre dépoli de Windows (copie dans code_retire/), jugé sans l'effet « liquid glass » voulu.
@@ -98,11 +98,11 @@ ROUGE = "#e74c3c"
 QUALITES = ["auto", "HD", "standard", "bas débit"]  # image regardée : qualité choisie, puis celles-ci
 QUALITES_ENREGISTREMENT = ["HD", "auto", "standard", "bas débit"]  # enregistrement : HD d'abord (16/11/2026)
 ESSAI_FLUX = 8  # secondes : un flux refusé dans ce délai fait passer au suivant (CNews : HD refusée)
-# petites images (PIP) : 3 au plus, rangées dans cet ordre de coins (sa demande du 19/11/2026) ; vierges tant
+# petites images (PIP) : 3 au plus, rangées dans cet ordre de coins (demande du 19/11/2026) ; vierges tant
 # qu'aucune chaîne ne leur est choisie. Un PIP 4 a été essayé le 02/12/2026 : la Freebox n'envoie que 4 chaînes à
-# la fois, grande image comprise (PIP 4 « indisponible ») ; sa décision : on reste à 3 (copie dans code_retire/)
+# la fois, grande image comprise (PIP 4 « indisponible ») ; décision : on reste à 3 (copie dans code_retire/)
 COINS_PIP = ("bas droite", "bas gauche", "haut droite")
-# disposition des petites images, au choix dans le menu PIP (sa demande du 02/12/2026) : « incrustee » dans les
+# disposition des petites images, au choix dans le menu PIP (demande du 02/12/2026) : « incrustee » dans les
 # coins de l'image ; « aero » hors de l'image, collées aux bords haut, bas ou droit de la télé, glissées le long
 # (place retenue : bord et part du bord, de 0 à 1). En plein écran ou sans place autour : incrustées.
 DISPOSITIONS_PIP = ("incrustee", "aero")
@@ -113,17 +113,17 @@ LIGNE_DISPOSITION = len(COINS_PIP) + 1  # ligne du menu PIP sous PIP 1, 2, 3
 RAPPORT = 16 / 9
 LARGEUR_MINI = 320  # télé la plus petite : 320×180 ; les boutons de la languette y restent lisibles
 # télé de 640×360 (taille de départ) : languette et boutons à leur taille normale ; plus haute, ils grandissent
-# d'autant, plein écran compris (sa demande du 21/11/2026)
+# d'autant, plein écran compris (demande du 21/11/2026)
 HAUTEUR_REPERE = 360
 TEXTE = "#e6e6e6"
 GRIS = "#8a8a8a"
 DORE = "#f2c94c"
 BLEU = "#2f80ed"
-# vert : troisième couleur, avec le rouge et le bleu (sa demande du 19/11/2026) ; survol des lignes, PIP ouverts
+# vert : troisième couleur, avec le rouge et le bleu (demande du 19/11/2026) ; survol des lignes, PIP ouverts
 VERT = "#2ecc71"
 VERT_CLAIR = "#5fe39a"
 
-# --- style « Studio télé » (son choix du 19/11/2026, après le verre dépoli, qui n'avait pas l'effet voulu) --
+# --- style « Studio télé » (choix du 19/11/2026, après le verre dépoli, qui n'avait pas l'effet voulu) --
 # noir profond, grands caractères ; la chaîne choisie ressort en relief avec un halo bleu, les boutons actifs
 # s'allument (rouge, vert, bleu, doré), les petites images sont cerclées de vert
 NOIR = QColor("#050608")
@@ -248,7 +248,7 @@ NIM_ADD, NIM_MODIFY, NIM_DELETE = 0, 1, 2
 
 
 class IconeNotification:
-    """Icône de PipTv-for-Free près de l'horloge pendant que la télé est réduite (sa demande du 17/11/2026, comme
+    """Icône de PipTv-for-Free près de l'horloge pendant que la télé est réduite (demande du 17/11/2026, comme
     Spotify). Un clic dessus (gauche ou droit) fait revenir la télé. Windows signale le clic à une petite
     fenêtre invisible, qui lève le drapeau « clique », lu par la surveillance toutes les 150 ms."""
     MESSAGE = 0x8001  # WM_APP + 1 : messages de l'icône
@@ -463,7 +463,7 @@ class PetiteImage:
         self.debut_flux = 0.0
 
 
-# Aide du bouton « ? », rédigée en notes de version (sa demande du 19/11/2026). Éléments :
+# Aide du bouton « ? », rédigée en notes de version (demande du 19/11/2026). Éléments :
 #   ("texte", t) paragraphe ; ("titre", t) rubrique ; ("puce", t) ligne à puce ;
 #   (colonne, signe, styles, texte) : signe à gauche (bouton, geste, touche), explication à droite.
 AIDE = (
@@ -572,7 +572,7 @@ AIDE = (
     ("large", "Qualité", ("touche",), "HD de préférence ; si la Freebox la refuse, le meilleur flux suivant."),
     ("large", "Fichier", ("touche",), "Dossier Vidéos, nommé « PipTv-for-Free date heure - chaîne.mp4 ». Un "
      "enregistrement resté vide (flux non reçu) est supprimé."),
-    # marche à suivre pour un débutant (sa demande du 02/12/2026, après le blocage vu sur son PC)
+    # marche à suivre pour un débutant (demande du 02/12/2026, après un blocage constaté sur un PC)
     ("titre", "Si Windows bloque l'enregistrement"),
     ("texte", "Sur certains ordinateurs, Windows protège le dossier Vidéos contre les programmes qu'il ne connaît "
      "pas encore (protection « Accès contrôlé aux dossiers », prévue contre les virus qui prennent les fichiers en "
@@ -633,7 +633,7 @@ AIDE = (
 )
 
 
-ZOOM_AIDE = (0.8, 2.0)  # taille du texte des notes de version : de 80 % à 200 % (sa demande du 02/12/2026)
+ZOOM_AIDE = (0.8, 2.0)  # taille du texte des notes de version : de 80 % à 200 % (demande du 02/12/2026)
 
 
 def aide_html(s, zoom=1.0):
@@ -951,7 +951,7 @@ class SaisieFiltre(QLineEdit):
 
 class EnTete(QWidget):
     """En-tête de la liste : « ● EN DIRECT » en rouge (qualité à droite), puis la chaîne regardée en grand.
-    Pendant une recherche : « RECHERCHE » en vert, puis le texte tapé (sa demande du 19/11/2026 : plus de case
+    Pendant une recherche : « RECHERCHE » en vert, puis le texte tapé (demande du 19/11/2026 : plus de case
     de recherche, elle prenait de la place)."""
 
     def __init__(self, app):
@@ -999,8 +999,8 @@ class EnTete(QWidget):
 
 
 class Panneau(Carte):
-    """Liste des chaînes, à côté de la télé (sa demande du 16/11/2026). Pas de case de recherche : ce qu'on
-    tape s'écrit dans l'en-tête et trie la liste (sa demande du 19/11/2026)."""
+    """Liste des chaînes, à côté de la télé (demande du 16/11/2026). Pas de case de recherche : ce qu'on
+    tape s'écrit dans l'en-tête et trie la liste (demande du 19/11/2026)."""
 
     def __init__(self, app):
         super().__init__(app, focus=True)
@@ -1013,7 +1013,7 @@ class Panneau(Carte):
         self.liste = ListeChaines(app, avec_enr=True)
         self.liste.au_clic = lambda rangee: app.choisir_dans_liste()
         self.liste.au_clic_enr = lambda rangee: app.enregistrer_chaine(app.visibles[rangee])
-        version = QLabel(VERSION)  # nom et version en tout petit, au pied de la liste (sa demande du 19/11/2026)
+        version = QLabel(VERSION)  # nom et version en tout petit, au pied de la liste (demande du 19/11/2026)
         version.setStyleSheet(style_etiquette("#4f5663", 7))
         version.setAlignment(Qt.AlignRight)
         lay.addWidget(self.en_tete)
@@ -1040,8 +1040,8 @@ class Panneau(Carte):
 
 
 class Volet(Carte):
-    """Menu du bouton PIP : trois lignes PIP 1, PIP 2, PIP 3 (sa demande du 19/11/2026), puis la ligne
-    « Disposition : Incrustée / Aéro » (sa demande du 02/12/2026)."""
+    """Menu du bouton PIP : trois lignes PIP 1, PIP 2, PIP 3 (demande du 19/11/2026), puis la ligne
+    « Disposition : Incrustée / Aéro » (demande du 02/12/2026)."""
 
     def __init__(self, app):
         super().__init__(app)
@@ -1172,7 +1172,7 @@ class Volet(Carte):
 
 
 class Cascade(Carte):
-    """Liste des chaînes d'un PIP, ouverte à côté de sa ligne du menu PIP (sa demande du 19/11/2026)."""
+    """Liste des chaînes d'un PIP, ouverte à côté de sa ligne du menu PIP (demande du 19/11/2026)."""
 
     def __init__(self, app):
         super().__init__(app, focus=True)
@@ -1205,7 +1205,7 @@ class Cascade(Carte):
 
 class TexteAide(QTextBrowser):
     """Texte des notes de version : Ctrl + molette, Ctrl + + et Ctrl + − changent la taille du texte,
-    Ctrl + 0 la remet ; la molette seule fait défiler (sa demande du 02/12/2026)."""
+    Ctrl + 0 la remet ; la molette seule fait défiler (demande du 02/12/2026)."""
 
     def __init__(self, app):
         super().__init__()
@@ -1268,8 +1268,8 @@ class BoutonTexte(QWidget):
 
 
 class FenetreAide(Carte):
-    """Notes de version et aide du bouton « ? » (sa demande du 19/11/2026) ; à droite de la télé, sur toute sa
-    hauteur, texte agrandissable par A− A+ ou Ctrl + molette (sa demande du 02/12/2026)."""
+    """Notes de version et aide du bouton « ? » (demande du 19/11/2026) ; à droite de la télé, sur toute sa
+    hauteur, texte agrandissable par A− A+ ou Ctrl + molette (demande du 02/12/2026)."""
 
     def __init__(self, app):
         super().__init__(app, focus=True)
@@ -1347,7 +1347,7 @@ class BoutonCroix(QWidget):
 
 class BoutonEnrPip(QWidget):
     """● rouge dans le bandeau d'une petite image : enregistre sa chaîne ; ■ tant qu'elle s'enregistre, un clic
-    arrête (sa demande du 02/12/2026). Un seul enregistrement à la fois, comme le ● de la liste des chaînes."""
+    arrête (demande du 02/12/2026). Un seul enregistrement à la fois, comme le ● de la liste des chaînes."""
 
     def __init__(self, app, petite, taille):
         super().__init__()
@@ -1355,7 +1355,7 @@ class BoutonEnrPip(QWidget):
         self.survole = False
         self.setFixedSize(taille, taille)
         self.setCursor(Qt.PointingHandCursor)
-        # pulsation seulement pendant l'enregistrement lancé par ce bouton (sa demande corrigée du 02/12/2026 ;
+        # pulsation seulement pendant l'enregistrement lancé par ce bouton (demande corrigée du 02/12/2026 ;
         # d'abord, le ● battait tout le temps) : le ■ grossit et s'éclaire, entouré d'un halo rouge qui bat, une
         # fois toutes les 1,2 s ; au repos, ● rouge immobile
         self.battement = QTimer(self)
@@ -1470,7 +1470,7 @@ class Message(Carte):
 
 class Bande(Carte):
     """Bande d'enregistrement sous la télé : voyant rouge, chemin du MP4, durée (HH:MM:SS) et taille qui
-    grossit (sa demande du 19/11/2026)."""
+    grossit (demande du 19/11/2026)."""
 
     def __init__(self, app):
         super().__init__(app)
@@ -1513,7 +1513,7 @@ class Bande(Carte):
         l_taille = mg.horizontalAdvance(self.taille)
         l_duree = mg.horizontalAdvance(self.duree)
         p.setFont(self.police_gras)
-        p.setPen(QColor("#ff4a4a"))  # Mo en rouge vif, durée en vert menthe (sa demande du 19/11/2026)
+        p.setPen(QColor("#ff4a4a"))  # Mo en rouge vif, durée en vert menthe (demande du 19/11/2026)
         p.drawText(QRectF(x_taille - l_taille, 0, l_taille, h), Qt.AlignRight | Qt.AlignVCenter, self.taille)
         x_duree = x_taille - l_taille - ecart
         p.setPen(QColor("#7cf2c4"))
@@ -1539,7 +1539,7 @@ class BoutonRail(QWidget):
         self.texte, self.famille, self.taille, self.gras = texte, famille, taille, gras
         self.couleur = QColor(ICONE_ETEINTE)
         # emoji repeint dans cette couleur, relief gardé (📌 épinglée : punaise jaune, pas de pastille autour,
-        # sa demande du 19/11/2026) ; un emoji garde sinon ses couleurs, quelle que soit la couleur du texte
+        # demande du 19/11/2026) ; un emoji garde sinon ses couleurs, quelle que soit la couleur du texte
         self.teinte = None
         self.signe_teint = None  # (clé, image) : l'emoji repeint, gardé tant que rien ne change
         self.lueur = None  # couleur de la lueur derrière le signe (alpha : sa force)
@@ -1986,7 +1986,7 @@ class RVTV:
         self.peindre_boutons()
 
     def survol_rail(self, cle):
-        if cle == "pip":  # le survol de PIP déploie son menu à droite (sa demande du 19/11/2026)
+        if cle == "pip":  # le survol de PIP déploie son menu à droite (demande du 19/11/2026)
             self.montrer_volet_pip()
 
     def grandissement(self, h):
@@ -1997,9 +1997,9 @@ class RVTV:
         return int(34 * self.echelle * self.grandissement(h))
 
     def disposer_rail(self, h):
-        """Range tous les boutons sur la hauteur de la télé, ni plus ni moins (sa demande du 17/11/2026) :
+        """Range tous les boutons sur la hauteur de la télé, ni plus ni moins (demande du 17/11/2026) :
         si la télé est trop basse pour leur taille normale, ils rapetissent ensemble ; plus haute que
-        HAUTEUR_REPERE, ils grandissent avec elle (sa demande du 21/11/2026)."""
+        HAUTEUR_REPERE, ils grandissent avec elle (demande du 21/11/2026)."""
         enregistre = self.enregistreur is not None
         if (h, enregistre) == self.hauteur_rail:
             return
@@ -2056,11 +2056,11 @@ class RVTV:
         b = self.boutons
         for bouton in b.values():
             bouton.regler(couleur=ICONE_ETEINTE, lueur=None, barre=None, teinte=None)
-        if self.epingle:  # épinglée : la punaise elle-même en jaune, sans pastille ni lueur (sa demande du 19/11/2026)
+        if self.epingle:  # épinglée : la punaise elle-même en jaune, sans pastille ni lueur (demande du 19/11/2026)
             b["epingle"].regler(teinte=DORE)
         if self.liste_ouverte:  # liste ouverte : signe blanc, trait bleu lumineux dessous
             b["liste"].regler(couleur="white", barre=BLEU_VIF)
-        b["pip"].regler(couleur=VERT)  # PIP écrit en vert, sans contour ni lueur (sa demande du 19/11/2026)
+        b["pip"].regler(couleur=VERT)  # PIP écrit en vert, sans contour ni lueur (demande du 19/11/2026)
         if self.aide_ouverte():
             b["aide"].regler(couleur="white", barre=BLEU_VIF)
         if not self.pips:  # flèche d'échange éteinte tant qu'il n'y a pas de petite image
@@ -2133,7 +2133,7 @@ class RVTV:
         r, s, e = self.largeur_rail, self.echelle, self.ecart
         m = int(8 * s)
         # toujours de la hauteur de la télé : ce sont les boutons qui s'y ajustent ; cachée en plein écran, où
-        # barre et menus disparaissent (sa demande du 02/12/2026 ; jusque-là elle y restait visible)
+        # barre et menus disparaissent (demande du 02/12/2026 ; jusque-là elle y restait visible)
         self.rail.setGeometry(x - r, y, r, h)
         self.disposer_rail(h)
         if self.plein:
@@ -2161,7 +2161,7 @@ class RVTV:
         if self.pips:
             # petites images : 30 % de la largeur ; incrustées, chacune dans son coin, loin des bords qui servent
             # à changer la taille ; en Aéro, hors de l'image à leur place le long des bords ; sans place sur
-            # l'écran de leur côté, à un autre bord qui en a (sa demande du 02/12/2026 : télé poussée en haut ou
+            # l'écran de leur côté, à un autre bord qui en a (demande du 02/12/2026 : télé poussée en haut ou
             # en bas de l'écran, une partie passait dans l'image, l'autre restait dehors) ; incrustées seulement
             # en plein écran ou sans place à aucun bord
             lp = round(l * 0.30)
@@ -2170,7 +2170,7 @@ class RVTV:
             aero = self.disposition_pip() == "aero" and not self.plein
             # liste des chaînes ouverte à droite de la télé : elle couvrirait les petites images du bord droit ;
             # elles passent au bord haut ou bas, du côté où l'écran a le plus de place, et reviennent à droite
-            # quand la liste se ferme (sa demande du 02/12/2026)
+            # quand la liste se ferme (demande du 02/12/2026)
             liste_a_droite = self.liste_ouverte and self.cote_liste == "droite"
             bords, parts = {}, {}
             for p in self.pips:
@@ -2192,7 +2192,7 @@ class RVTV:
                 else:
                     qx, qy = place
                 p.fenetre.setGeometry(qx, qy, lq, hq)
-                # plein écran : rien d'autre que ✕ et l'échange (sa demande du 02/12/2026), donc pas de ●
+                # plein écran : rien d'autre que ✕ et l'échange (demande du 02/12/2026), donc pas de ●
                 p.fenetre.enr.setVisible(not self.plein)
         if self.enregistreur is not None:
             # bande de l'enregistrement : sous la télé et sa languette ; à défaut de place en bas de l'écran
@@ -2229,7 +2229,7 @@ class RVTV:
         self.sauver()
 
     def basculer_plein_ecran(self):
-        """Plein écran (sa demande du 02/12/2026) : l'image prend tout l'écran ; languette, liste, menu PIP et
+        """Plein écran (demande du 02/12/2026) : l'image prend tout l'écran ; languette, liste, menu PIP et
         aide disparaissent ; les petites images déjà ouvertes restent incrustées (✕ pour en fermer une, clic pour
         l'échanger), aucune ne s'ouvre ; le clic droit garde son menu. Double-clic : tout revient."""
         if not self.plein:
@@ -2250,7 +2250,7 @@ class RVTV:
         self.peindre_boutons()
 
     def reduire(self):
-        """La télé quitte l'écran et la barre des tâches ; son icône va près de l'horloge (sa demande du
+        """La télé quitte l'écran et la barre des tâches ; son icône va près de l'horloge (demande du
         17/11/2026, comme Spotify). Le son et l'enregistrement continuent."""
         self.cacher_liste()
         if self.icone_notif is None:  # icône impossible : réduction ordinaire
@@ -2337,7 +2337,7 @@ class RVTV:
 
     def zone_rail(self):
         """Haut et bas de la languette : coins gauches de la télé (nw, sw), pour l'agrandir comme par ses coins
-        droits (sa demande du 21/11/2026) ; '' ailleurs sur la languette."""
+        droits (demande du 21/11/2026) ; '' ailleurs sur la languette."""
         if self.epingle or self.plein or not self.rail.isVisible():
             return ""
         pos = QCursor.pos()
@@ -2565,7 +2565,7 @@ class RVTV:
         self.lecteur.video_set_mouse_input(False)
         self.lecteur.video_set_key_input(False)
         self.lecteur.set_hwnd(int(self.video.winId()))
-        # « v1.0 » en tout petit et transparent dans le coin bas droit de l'image (sa demande du 19/11/2026)
+        # « v1.0 » en tout petit et transparent dans le coin bas droit de l'image (demande du 19/11/2026)
         self.lecteur.video_set_marquee_string(vlc.VideoMarqueeOption.Text, VERSION.split()[-1])
         self.lecteur.video_set_marquee_int(vlc.VideoMarqueeOption.Position, 8 + 2)  # 8 = bas, 2 = droite
         self.lecteur.video_set_marquee_int(vlc.VideoMarqueeOption.Color, 0xFFFFFF)
@@ -2659,7 +2659,7 @@ class RVTV:
         self.montrer_volet_pip()
 
     def echanger_pip(self, petite=None):
-        """La petite chaîne passe en grand (avec le son), la grande en petit (sa demande du 17/11/2026)."""
+        """La petite chaîne passe en grand (avec le son), la grande en petit (demande du 17/11/2026)."""
         if petite is None:
             petite = self.pip_derniere if self.pip_derniere in self.pips else (self.pips[-1] if self.pips else None)
         if petite is None or petite.index is None:
@@ -2736,7 +2736,7 @@ class RVTV:
             return
         self.appui_rail()  # incrustée : glisser la petite image déplace la télé, comme la languette
 
-    # --- disposition des petites images : incrustée ou Aéro (sa demande du 02/12/2026) ----------
+    # --- disposition des petites images : incrustée ou Aéro (demande du 02/12/2026) ----------
     def disposition_pip(self):
         d = self.reglages.get("disposition_pip")
         return d if d in DISPOSITIONS_PIP else "incrustee"
@@ -2771,7 +2771,7 @@ class RVTV:
 
     def empiler_aero(self, places, bords, parts, lp, hp):
         """Aéro : sur chaque bord, les petites images se rangent sans se chevaucher, à `ecart` l'une de l'autre ;
-        trop nombreuses pour la longueur du bord, elles rétrécissent, la télé ne bouge pas (sa demande du
+        trop nombreuses pour la longueur du bord, elles rétrécissent, la télé ne bouge pas (demande du
         02/12/2026 : trois PIP à droite se chevauchaient). Corrige `places` ; rend les tailles de celles placées."""
         x, y, l, h = self.cadre()
         e, t = self.ecart, self.hauteur_titre_pip
@@ -2878,7 +2878,7 @@ class RVTV:
         if self.double_pip:  # second clic d'un double-clic : l'échange est déjà fait, on ne revient pas
             self.double_pip = False
         elif not bouge and petite in self.pips:
-            # clic sur une petite image : elle remplace la grande, qui prend sa place (sa demande du 19/11/2026)
+            # clic sur une petite image : elle remplace la grande, qui prend sa place (demande du 19/11/2026)
             self.echanger_pip(petite)
 
     def double_clic_pip(self, petite):
@@ -2898,13 +2898,13 @@ class RVTV:
             if dessus != f.croix.isVisible():
                 f.croix.setVisible(dessus)
 
-    # --- menu du bouton PIP : PIP 1, PIP 2, PIP 3 (sa demande du 19/11/2026) -----------------
+    # --- menu du bouton PIP : PIP 1, PIP 2, PIP 3 (demande du 19/11/2026) -----------------
     def pip_numero(self, n):
         return next((p for p in self.pips if p.numero == n), None)
 
     def chaine_pip_choisie(self, n):
         """Chaîne choisie pour PIP n dans le menu PIP (gardée dans les réglages) ; None tant qu'il est vierge :
-        aucune chaîne imposée (sa demande du 19/11/2026)."""
+        aucune chaîne imposée (demande du 19/11/2026)."""
         choix = self.reglages.get("chaines_pip") or []
         if len(choix) >= n and choix[n - 1] is not None:
             return next((i for i, c in enumerate(self.chaines) if c["numero"] == choix[n - 1]), None)
@@ -2914,7 +2914,7 @@ class RVTV:
         index = self.chaine_pip_choisie(n)
         if not self.chaines or self.vlc is None or self.pip_numero(n) is not None or index is None:
             return
-        if self.plein:  # aucune petite image ne s'ouvre en plein écran (sa demande du 02/12/2026)
+        if self.plein:  # aucune petite image ne s'ouvre en plein écran (demande du 02/12/2026)
             return
         petite = PetiteImage(COINS_PIP[n - 1])
         place = (self.reglages.get("places_aero") or {}).get(str(n))  # place Aéro retenue
@@ -3114,7 +3114,7 @@ class RVTV:
         if not self.volet_tenu:
             self.fermer_volet_pip()
 
-    # --- aide du bouton « ? » (sa demande du 19/11/2026) ---------------------------------
+    # --- aide du bouton « ? » (demande du 19/11/2026) ---------------------------------
     def aide_ouverte(self):
         return self.fenetre_aide is not None and self.fenetre_aide.isVisible()
 
@@ -3133,7 +3133,7 @@ class RVTV:
 
     def placer_aide(self):
         """À droite de la télé, et de ce qui y est collé (petites images Aéro, liste), sur toute sa hauteur
-        (sa demande du 02/12/2026) ; à gauche de la languette si l'écran manque de place à droite."""
+        (demande du 02/12/2026) ; à gauche de la languette si l'écran manque de place à droite."""
         x, y, l, h = self.cadre()
         _, zone = ecran_de(hwnd=self.hwnd)
         s, e, r = self.echelle, self.ecart, self.largeur_rail
@@ -3193,7 +3193,7 @@ class RVTV:
                 pass
             os.remove(self.fichier_enr)
         except OSError:
-            # renvoie à la marche à suivre de l'aide (sa demande du 02/12/2026 : que le débutant ne panique pas)
+            # renvoie à la marche à suivre de l'aide (demande du 02/12/2026 : que le débutant ne panique pas)
             self.afficher("Windows bloque l'enregistrement dans Vidéos.\nPas d'inquiétude : la marche à suivre "
                           "est dans « ? ».", 10000)
             return
@@ -3318,7 +3318,7 @@ class RVTV:
                 p.fenetre.enr.rafraichir()
 
     def enregistrer_chaine(self, index):
-        """● de la liste : enregistre cette chaîne, même hors de l'écran ; ■ arrête (sa demande du 19/11/2026).
+        """● de la liste : enregistre cette chaîne, même hors de l'écran ; ■ arrête (demande du 19/11/2026).
         Un seul enregistrement à la fois : celui en cours s'arrête avant que le nouveau commence."""
         c = self.chaines[index]
         if self.enregistreur is not None:

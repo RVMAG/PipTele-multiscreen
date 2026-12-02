@@ -1,7 +1,7 @@
 ﻿; PipTv-for-Free — Copyright (C) 2026 Hervé Magnien <herve.magnien@gmail.com>
 ; Logiciel libre sous licence GNU GPL 3 ou ultérieure (fichiers\LICENSE.txt) ; code source :
 ; https://github.com/RVMAG/PipTv-for-Free . Composants et leurs licences : fichiers\Licences des composants.txt.
-; Nom de l'application : PipTv-for-Free depuis le 02/12/2026 (sa demande ; auparavant Rv.TV). Les fichiers
+; Nom de l'application : PipTv-for-Free depuis le 02/12/2026 (auparavant Rv.TV). Les fichiers
 ; installés gardent leurs noms (RV.TV.pyw, RV.TV.ico) ; même AppId, donc installé par-dessus l'ancien Rv.TV, dont
 ; les raccourcis sont retirés ([InstallDelete]). Ancien script : anciens\Rv.TV_v1.5_avant_nom_PipTv-for-Free.iss.
 ; Installeur de Rv.TV v1.5 (19/11/2026, style « Studio télé ») — à compiler avec Inno Setup 6 :
@@ -17,9 +17,9 @@
 ; aux raccourcis de RV.TV déjà présents sur ce PC.
 
 #define Nom "PipTv-for-Free"
-; version renommée 1.0 le 02/12/2026 (sa demande ; était 1.5)
+; version renommée 1.0 le 02/12/2026 (était 1.5)
 #define Version "1.0"
-; auteur, contact et adresses, selon l'usage (sa demande du 02/12/2026)
+; auteur, contact et adresses, selon l'usage (demande du 02/12/2026)
 #define Auteur "Hervé Magnien"
 #define Contact "herve.magnien@gmail.com"
 #define Depot "https://github.com/RVMAG/PipTv-for-Free"
