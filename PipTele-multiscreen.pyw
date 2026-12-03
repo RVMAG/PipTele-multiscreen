@@ -625,7 +625,7 @@ AIDE = (
     ("puce", "Licence et code source de VLC : fichier « VLC - licence et code source.txt » du dossier "
      "d'installation. Licences des autres composants : fichier « Licences des composants.txt »."),
     ("titre", "Auteur et licence"),
-    ("puce", "Développé par Hervé Magnien. Contact : herve.magnien@gmail.com."),
+    ("puce", "Auteur : herve.magnien@gmail.com"),
     ("puce", "Logiciel libre et gratuit, sous licence GNU GPL version 3 ou ultérieure : vous pouvez l'utiliser, "
      "l'étudier, le modifier et le redistribuer, en gardant le nom de l'auteur et cette licence. Il est fourni "
      "sans aucune garantie. Texte complet : fichier LICENSE.txt du dossier d'installation."),
