@@ -1,6 +1,6 @@
-# PipTv-for-Free — la télévision de la Freebox sur le PC, avec incrustations (PIP) et enregistrement.
+# PipTele-multiscreen — la télévision de la Freebox sur le PC, avec incrustations (PIP) et enregistrement.
 # Copyright (C) 2026 Hervé Magnien <herve.magnien@gmail.com>
-# Code source : https://github.com/RVMAG/PipTv-for-Free
+# Code source : https://github.com/RVMAG/PipTele-multiscreen
 #
 # Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou le modifier selon les termes de la
 # Licence publique générale GNU (GNU GPL) publiée par la Free Software Foundation, version 3 de la licence ou
@@ -11,7 +11,7 @@
 # <https://www.gnu.org/licenses/>.
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""PipTv-for-Free (nommée ainsi le 02/12/2026 ; auparavant RV.TV) : la télé de la Freebox dans une fenêtre sans barre, épinglable. Affichage en Qt (PySide6).
+"""PipTele-multiscreen (nommée ainsi le 03/12/2026 ; auparavant PipTv-for-Free, et avant RV.TV) : la télé de la Freebox dans une fenêtre sans barre, épinglable. Affichage en Qt (PySide6).
 
 Version Qt du 19/11/2026, style « Studio télé » (choisi parmi trois maquettes) : noir profond, grands
 caractères ; la chaîne choisie ressort en relief avec un halo bleu, les boutons actifs s'allument, les petites
@@ -50,7 +50,7 @@ Commandes
   Flèche ↓ (languette) ...... réduire : la télé passe en icône près de l'horloge (le son continue)
   ? (languette) ............. notes de version et aide (✕, Échap ou ? pour fermer), à droite de la télé sur
                               toute sa hauteur ; A− A+, Ctrl + molette, Ctrl + + − : taille du texte
-  ⏻ (languette) ............. éteindre PipTv-for-Free
+  ⏻ (languette) ............. éteindre PipTele-multiscreen
   v1.0 (coin bas droit) ..... numéro de version écrit en tout petit et transparent dans l'image ;
                               caché quand PIP 1 occupe ce coin
 """
@@ -83,7 +83,7 @@ from PySide6.QtGui import (QAction, QActionGroup, QColor, QCursor, QFont, QFontM
 from PySide6.QtWidgets import (QAbstractItemView, QApplication, QFrame, QHBoxLayout, QLabel, QLineEdit,  # noqa: E402
                                QListView, QMenu, QStyle, QStyledItemDelegate, QTextBrowser, QVBoxLayout, QWidget)
 
-VERSION = "PipTv-for-Free v1.0"  # écrit en tout petit au pied de la liste des chaînes (19/11/2026)
+VERSION = "PipTele-multiscreen v1.0"  # écrit en tout petit au pied de la liste des chaînes (19/11/2026)
 __version__ = "1.0"
 __author__ = "Hervé Magnien"
 __email__ = "herve.magnien@gmail.com"
@@ -248,7 +248,7 @@ NIM_ADD, NIM_MODIFY, NIM_DELETE = 0, 1, 2
 
 
 class IconeNotification:
-    """Icône de PipTv-for-Free près de l'horloge pendant que la télé est réduite (demande du 17/11/2026, comme
+    """Icône de PipTele-multiscreen près de l'horloge pendant que la télé est réduite (demande du 17/11/2026, comme
     Spotify). Un clic dessus (gauche ou droit) fait revenir la télé. Windows signale le clic à une petite
     fenêtre invisible, qui lève le drapeau « clique », lu par la surveillance toutes les 150 ms."""
     MESSAGE = 0x8001  # WM_APP + 1 : messages de l'icône
@@ -264,7 +264,7 @@ class IconeNotification:
         self.classe.lpszClassName = f"RVTV_icone_{id(self)}"
         if not user32.RegisterClassW(ctypes.byref(self.classe)):
             raise OSError("classe de fenêtre refusée")
-        self.hwnd = user32.CreateWindowExW(0, self.classe.lpszClassName, "PipTv-for-Free", 0, 0, 0, 0, 0,
+        self.hwnd = user32.CreateWindowExW(0, self.classe.lpszClassName, "PipTele-multiscreen", 0, 0, 0, 0, 0,
                                            None, None, instance, None)
         if not self.hwnd:
             raise OSError("fenêtre de l'icône refusée")
@@ -307,8 +307,8 @@ class IconeNotification:
 
 
 def sortir_icone_du_chevron():
-    """Windows 11 range toute nouvelle icône derrière « ^ » : celle de PipTv-for-Free est mise d'office à côté des
-    autres, comme Spotify. Si PipTv-for-Free a déjà un réglage (décoché à la main), on n'y touche pas."""
+    """Windows 11 range toute nouvelle icône derrière « ^ » : celle de PipTele-multiscreen est mise d'office à côté des
+    autres, comme Spotify. Si PipTele-multiscreen a déjà un réglage (décoché à la main), on n'y touche pas."""
     import winreg
     exe = os.path.normcase(sys.executable)
     with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Control Panel\NotifyIconSettings") as racine:
@@ -322,7 +322,7 @@ def sortir_icone_du_chevron():
                         return None
                 if os.path.normcase(str(valeur("ExecutablePath"))) != exe or valeur("UID") != 1:
                     continue
-                if not str(valeur("InitialTooltip") or "").startswith("PipTv-for-Free"):
+                if not str(valeur("InitialTooltip") or "").startswith("PipTele-multiscreen"):
                     continue
                 if valeur("IsPromoted") is None:
                     winreg.SetValueEx(cle, "IsPromoted", 0, winreg.REG_DWORD, 1)
@@ -399,7 +399,7 @@ def noter_erreur(*_):
 
 
 def garde(fonction):
-    """Une erreur dans un clic ou un minuteur est notée dans erreurs.txt, sans arrêter PipTv-for-Free."""
+    """Une erreur dans un clic ou un minuteur est notée dans erreurs.txt, sans arrêter PipTele-multiscreen."""
     def gardee(*a, **k):
         try:
             return fonction(*a, **k)
@@ -467,7 +467,7 @@ class PetiteImage:
 #   ("texte", t) paragraphe ; ("titre", t) rubrique ; ("puce", t) ligne à puce ;
 #   (colonne, signe, styles, texte) : signe à gauche (bouton, geste, touche), explication à droite.
 AIDE = (
-    ("texte", "Version 1.0 du 2 décembre 2026. PipTv-for-Free affiche la télévision de la Freebox sur le PC, dans "
+    ("texte", "Version 1.0 du 2 décembre 2026. PipTele-multiscreen affiche la télévision de la Freebox sur le PC, dans "
      "une fenêtre compacte sans barre de titre, avec une barre de commandes sur sa gauche. Jusqu'à trois autres "
      "chaînes s'affichent en petit (incrustations, ou PIP) ; la chaîne regardée, ou une autre, s'enregistre en "
      "un clic."),
@@ -476,7 +476,7 @@ AIDE = (
     ("texte", "Taille du texte de ces notes : boutons A− et A+ en haut, Ctrl + molette, ou Ctrl + + et Ctrl + − "
      "(Ctrl + 0 : taille normale). La taille choisie est conservée."),
     ("titre", "Nouveautés de la version 1.0"),
-    ("puce", "Nouveau nom : PipTv-for-Free (anciennement Rv.TV)."),
+    ("puce", "Nouveau nom : PipTele-multiscreen (anciennement Rv.TV)."),
     ("puce", "Messages (chaîne, volume…) affichés en haut au centre de l'image."),
     ("puce", "Enregistrement depuis une incrustation : la pastille rouge ● de son bandeau enregistre sa chaîne ; "
      "elle devient un ■ qui bat tant que l'enregistrement dure, et qui l'arrête d'un clic."),
@@ -532,7 +532,7 @@ AIDE = (
      "disposition, Incrustée ou Aéro."),
     ("etroit", ICONE_ECHANGER, ("icone",), "Permuter l'image principale et la dernière incrustation utilisée."),
     ("etroit", "?", ("gras",), "Notes de version et aide. Fermeture : ?, ✕ ou Échap."),
-    ("etroit", ICONE_ETEINDRE, ("icone",), "Quitter PipTv-for-Free."),
+    ("etroit", ICONE_ETEINDRE, ("icone",), "Quitter PipTele-multiscreen."),
     ("titre", "Incrustations (PIP)"),
     ("large", "Position", ("touche",), "PIP 1 en bas à droite, PIP 2 en bas à gauche, PIP 3 en haut à droite. "
      "Les incrustations sont muettes."),
@@ -570,16 +570,16 @@ AIDE = (
     ("large", "Règle", ("touche",), "Un enregistrement à la fois : en lancer un nouveau arrête le précédent, dont "
      "le fichier est conservé."),
     ("large", "Qualité", ("touche",), "HD de préférence ; si la Freebox la refuse, le meilleur flux suivant."),
-    ("large", "Fichier", ("touche",), "Dossier Vidéos, nommé « PipTv-for-Free date heure - chaîne.mp4 ». Un "
+    ("large", "Fichier", ("touche",), "Dossier Vidéos, nommé « PipTele-multiscreen date heure - chaîne.mp4 ». Un "
      "enregistrement resté vide (flux non reçu) est supprimé."),
     # marche à suivre pour un débutant (demande du 02/12/2026, après un blocage constaté sur un PC)
     ("titre", "Si Windows bloque l'enregistrement"),
     ("texte", "Sur certains ordinateurs, Windows protège le dossier Vidéos contre les programmes qu'il ne connaît "
      "pas encore (protection « Accès contrôlé aux dossiers », prévue contre les virus qui prennent les fichiers en "
-     "otage). Au premier enregistrement, PipTv-for-Free affiche alors « Windows bloque l'enregistrement dans "
+     "otage). Au premier enregistrement, PipTele-multiscreen affiche alors « Windows bloque l'enregistrement dans "
      "Vidéos », et Windows peut montrer une alerte « Modification non autorisée bloquée »."),
     ("texte", "Pas d'inquiétude : ce n'est ni un virus ni une panne, et rien n'a été abîmé. Windows demande "
-     "seulement votre accord. Il suffit d'autoriser PipTv-for-Free une fois pour toutes, en quelques clics :"),
+     "seulement votre accord. Il suffit d'autoriser PipTele-multiscreen une fois pour toutes, en quelques clics :"),
     ("large", "Étape 1", ("touche",), "Ouvrez le menu Démarrer, tapez Sécurité Windows, puis ouvrez "
      "l'application Sécurité Windows."),
     ("large", "Étape 2", ("touche",), "Cliquez sur « Protection contre les virus et menaces »."),
@@ -590,11 +590,11 @@ AIDE = (
     ("large", "Étape 5", ("touche",), "Cliquez sur « Ajouter une application autorisée », puis sur "
      "« Applications récemment bloquées »."),
     ("large", "Étape 6", ("touche",), "Dans la liste, repérez pythonw.exe : son emplacement contient le mot "
-     "PipTv-for-Free. Cliquez sur le + à sa droite."),
+     "PipTele-multiscreen. Cliquez sur le + à sa droite."),
     ("large", "Étape 7", ("touche",), "Fermez Sécurité Windows et relancez l'enregistrement avec ● : il "
      "fonctionne. La protection reste active pour tous les autres programmes."),
     ("texte", "Si pythonw.exe n'apparaît pas à l'étape 6 : choisissez plutôt « Parcourir toutes les "
-     "applications », tapez %LOCALAPPDATA%\\Programs\\PipTv-for-Free\\python dans la barre d'adresse en haut de la "
+     "applications », tapez %LOCALAPPDATA%\\Programs\\PipTele-multiscreen\\python dans la barre d'adresse en haut de la "
      "fenêtre, appuyez sur Entrée, puis ouvrez pythonw.exe."),
     ("titre", "Qualité d'image"),
     ("large", "Clic droit", ("touche",), "Menu Qualité : auto, HD, standard ou bas débit. Si la Freebox refuse le "
@@ -629,7 +629,7 @@ AIDE = (
     ("puce", "Logiciel libre et gratuit, sous licence GNU GPL version 3 ou ultérieure : vous pouvez l'utiliser, "
      "l'étudier, le modifier et le redistribuer, en gardant le nom de l'auteur et cette licence. Il est fourni "
      "sans aucune garantie. Texte complet : fichier LICENSE.txt du dossier d'installation."),
-    ("puce", "Code source et dernières versions : https://github.com/RVMAG/PipTv-for-Free"),
+    ("puce", "Code source et dernières versions : https://github.com/RVMAG/PipTele-multiscreen"),
 )
 
 
@@ -1881,7 +1881,7 @@ class RVTV:
         self.hauteur_titre_pip = max(16, round(19 * s))  # bandeau « PIP 1 » en haut d'une petite image
 
         self.tele = Tele(self)
-        self.tele.setWindowTitle("PipTv-for-Free")
+        self.tele.setWindowTitle("PipTele-multiscreen")
         self.tele.setWindowIcon(QIcon(os.path.join(ICI, "RV.TV.ico")))
         self.video = self.tele.video
         x, y, l, h = self.position_de_depart()
@@ -2286,9 +2286,9 @@ class RVTV:
 
     def texte_icone(self):
         if not self.chaines:
-            return "PipTv-for-Free"
+            return "PipTele-multiscreen"
         c = self.chaines[self.index]
-        return f"PipTv-for-Free : {c['numero']} {c['nom']}" + (" (enregistrement)" if self.enregistreur else "")
+        return f"PipTele-multiscreen : {c['numero']} {c['nom']}" + (" (enregistrement)" if self.enregistreur else "")
 
     def quitter(self, *_):
         self.minuteur_surveillance.stop()
@@ -2614,7 +2614,7 @@ class RVTV:
         self.volume_applique = False
         self.version_posee = False
         self.version_montree = None
-        self.tele.setWindowTitle(f"PipTv-for-Free · {c['numero']} {c['nom']} ({self.qualite_en_cours})")
+        self.tele.setWindowTitle(f"PipTele-multiscreen · {c['numero']} {c['nom']} ({self.qualite_en_cours})")
         if self.panneau is not None:
             self.panneau.en_tete.update()
 
@@ -3186,7 +3186,7 @@ class RVTV:
             return
         c = self.chaines[self.index if index is None else index]
         os.makedirs(DOSSIER_VIDEOS, exist_ok=True)
-        nom = re.sub(r'[\\/:*?"<>|]', "-", f"PipTv-for-Free {time.strftime('%Y-%m-%d %Hh%M')} - {c['numero']} {c['nom']}")
+        nom = re.sub(r'[\\/:*?"<>|]', "-", f"PipTele-multiscreen {time.strftime('%Y-%m-%d %Hh%M')} - {c['numero']} {c['nom']}")
         self.fichier_enr = os.path.join(DOSSIER_VIDEOS, nom + ".mp4")
         try:  # la protection des dossiers de Windows peut interdire d'écrire dans Vidéos
             with open(self.fichier_enr, "wb"):
@@ -3408,8 +3408,8 @@ def main():
     except Exception:
         pass
     app = QApplication(sys.argv)
-    app.setApplicationName("PipTv-for-Free")
-    app.setQuitOnLastWindowClosed(False)  # réduite près de l'horloge, PipTv-for-Free continue
+    app.setApplicationName("PipTele-multiscreen")
+    app.setQuitOnLastWindowClosed(False)  # réduite près de l'horloge, PipTele-multiscreen continue
     rv = RVTV()  # noqa: F841 (gardée en vie jusqu'à la fin)
     app.exec()
 

@@ -1,16 +1,16 @@
-# PipTv-for-Free
+# PipTele-multiscreen
 
 La télévision de la Freebox sur votre PC Windows, dans une fenêtre compacte sans barre de titre, avec jusqu'à
 trois autres chaînes en incrustation (PIP) et l'enregistrement d'une chaîne en un clic.
 
 Logiciel libre et gratuit, sous licence GNU GPL 3.
 
-![PipTv-for-Free en disposition Aéro : la télévision, ses trois incrustations à droite, la liste des chaînes et le menu PIP ouverts](captures/aero.png)
+![PipTele-multiscreen en disposition Aéro : la télévision, ses trois incrustations à droite, la liste des chaînes et le menu PIP ouverts](captures/aero.png)
 
 ## Télécharger
 
-Dernière version : **[PipTv-for-Free v1.0](https://github.com/RVMAG/PipTv-for-Free/releases/latest)**,
-fichier `PipTv-for-Free-v1.0-installation.exe`.
+Dernière version : **[PipTele-multiscreen v1.0](https://github.com/RVMAG/PipTele-multiscreen/releases/latest)**,
+fichier `PipTele-multiscreen-v1.0-installation.exe`.
 
 L'installeur contient tout ce qu'il faut (Python, Qt et VLC) : rien d'autre à installer, et aucun droit
 d'administrateur n'est demandé.
@@ -56,7 +56,7 @@ au-dessus.
 ## Si Windows bloque l'enregistrement
 
 Sur certains PC, la protection « Accès contrôlé aux dossiers » de Windows empêche les programmes inconnus
-d'écrire dans le dossier Vidéos. PipTv-for-Free l'indique par un message, et la marche à suivre, pas à pas,
+d'écrire dans le dossier Vidéos. PipTele-multiscreen l'indique par un message, et la marche à suivre, pas à pas,
 se trouve dans le programme : bouton **?**, rubrique « Si Windows bloque l'enregistrement ».
 
 ## Raccourcis clavier
@@ -69,8 +69,8 @@ se trouve dans le programme : bouton **?**, rubrique « Si Windows bloque l'enre
 
 1. Installez Python 3.15 (64 bits), puis : `pip install PySide6 python-vlc`.
 2. Placez VLC 3.0.21 64 bits (version « zip », avec `libvlc.dll`, `libvlccore.dll` et le dossier `plugins`)
-   dans un dossier `vlc`, à côté de `PipTv-for-Free.pyw`.
-3. Lancez : `pythonw PipTv-for-Free.pyw`.
+   dans un dossier `vlc`, à côté de `PipTele-multiscreen.pyw`.
+3. Lancez : `pythonw PipTele-multiscreen.pyw`.
 
 ## Construire l'installeur
 
@@ -78,7 +78,7 @@ Voir [installeur/LISEZ-MOI.md](installeur/LISEZ-MOI.md) (Inno Setup 6).
 
 ## Licence
 
-PipTv-for-Free — Copyright (C) 2026 Hervé Magnien.
+PipTele-multiscreen — Copyright (C) 2026 Hervé Magnien.
 
 Ce programme est un logiciel libre : vous pouvez le redistribuer et le modifier selon les termes de la
 [GNU GPL version 3](LICENSE) ou (à votre choix) toute version ultérieure. Il est distribué sans aucune
@@ -99,4 +99,4 @@ Freebox est une marque de Free. Ce projet est indépendant : il n'est ni affili�
 
 **Hervé Magnien** — herve.magnien@gmail.com
 
-Remarques et problèmes : [onglet Issues](https://github.com/RVMAG/PipTv-for-Free/issues).
+Remarques et problèmes : [onglet Issues](https://github.com/RVMAG/PipTele-multiscreen/issues).

@@ -1,7 +1,7 @@
-﻿; PipTv-for-Free — Copyright (C) 2026 Hervé Magnien <herve.magnien@gmail.com>
+﻿; PipTele-multiscreen — Copyright (C) 2026 Hervé Magnien <herve.magnien@gmail.com>
 ; Logiciel libre sous licence GNU GPL 3 ou ultérieure (fichiers\LICENSE.txt) ; code source :
-; https://github.com/RVMAG/PipTv-for-Free . Composants et leurs licences : fichiers\Licences des composants.txt.
-; Nom de l'application : PipTv-for-Free depuis le 02/12/2026 (auparavant Rv.TV). Les fichiers
+; https://github.com/RVMAG/PipTele-multiscreen . Composants et leurs licences : fichiers\Licences des composants.txt.
+; Nom de l'application : PipTele-multiscreen depuis le 03/12/2026 (auparavant PipTv-for-Free, et Rv.TV). Les fichiers
 ; installés gardent leurs noms (RV.TV.pyw, RV.TV.ico) ; même AppId, donc installé par-dessus l'ancien Rv.TV, dont
 ; les raccourcis sont retirés ([InstallDelete]). Ancien script : anciens\Rv.TV_v1.5_avant_nom_PipTv-for-Free.iss.
 ; Installeur de Rv.TV v1.5 (19/11/2026, style « Studio télé ») — à compiler avec Inno Setup 6 :
@@ -16,13 +16,13 @@
 ; /DESSAI : variante d'essai sans raccourcis ni lancement, pour vérifier l'installation sans toucher
 ; aux raccourcis de RV.TV déjà présents sur ce PC.
 
-#define Nom "PipTv-for-Free"
+#define Nom "PipTele-multiscreen"
 ; version renommée 1.0 le 02/12/2026 (était 1.5)
 #define Version "1.0"
 ; auteur, contact et adresses, selon l'usage (demande du 02/12/2026)
 #define Auteur "Hervé Magnien"
 #define Contact "herve.magnien@gmail.com"
-#define Depot "https://github.com/RVMAG/PipTv-for-Free"
+#define Depot "https://github.com/RVMAG/PipTele-multiscreen"
 
 [Setup]
 #ifdef ESSAI
@@ -78,9 +78,11 @@ Source: "fichiers\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs i
 
 #ifndef ESSAI
 [InstallDelete]
-; raccourcis de l'ancien nom « Rv.TV » (avant le 02/12/2026)
+; raccourcis des anciens noms « Rv.TV » (avant le 02/12/2026) et « PipTv-for-Free » (02/12/2026)
 Type: files; Name: "{userprograms}\Rv.TV.lnk"
 Type: files; Name: "{userdesktop}\Rv.TV.lnk"
+Type: files; Name: "{userprograms}\PipTv-for-Free.lnk"
+Type: files; Name: "{userdesktop}\PipTv-for-Free.lnk"
 
 [Icons]
 Name: "{userprograms}\{#Nom}"; Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\RV.TV.pyw"""; WorkingDir: "{app}"; IconFilename: "{app}\RV.TV.ico"; Comment: "La télé de la Freebox"

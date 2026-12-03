@@ -1,7 +1,7 @@
-PipTv-for-Free - VLC : licence et code source
+PipTele-multiscreen - VLC : licence et code source
 =============================================
 
-PipTv-for-Free utilise VLC media player 3.0.21 de VideoLAN (https://www.videolan.org), livré sans
+PipTele-multiscreen utilise VLC media player 3.0.21 de VideoLAN (https://www.videolan.org), livré sans
 modification dans le dossier « vlc », et python-vlc 3.0.21203 (fichier lib\vlc.py), le lien entre
 Python et VLC, lui aussi de VideoLAN.
 

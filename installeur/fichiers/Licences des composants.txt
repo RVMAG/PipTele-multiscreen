@@ -1,8 +1,8 @@
-PipTv-for-Free v1.0
+PipTele-multiscreen v1.0
 Copyright (C) 2026 Hervé Magnien <herve.magnien@gmail.com>
-Code source : https://github.com/RVMAG/PipTv-for-Free
+Code source : https://github.com/RVMAG/PipTele-multiscreen
 
-PipTv-for-Free est un logiciel libre, sous licence GNU GPL version 3 ou (à votre choix) toute version
+PipTele-multiscreen est un logiciel libre, sous licence GNU GPL version 3 ou (à votre choix) toute version
 ultérieure. Texte complet : LICENSE.txt, dans ce dossier.
 
 Il est livré avec les composants suivants, chacun sous sa propre licence :
